@@ -1,0 +1,4 @@
+model_id,model_slug,provider,modality,cost_per_1k_tokens,is_deprecated
+2,claude-haiku-4-5,Anthropic,TEXT,0.000600,0
+9,llama-3.1-70b-legacy,Meta,TEXT,0.000900,1
+11,deepseek-r1,DeepSeek,CODE,0.000550,0

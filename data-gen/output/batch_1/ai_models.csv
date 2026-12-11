@@ -1,0 +1,11 @@
+model_id,model_slug,provider,modality,cost_per_1k_tokens,is_deprecated
+1,claude-sonnet-4-6,Anthropic,TEXT,0.003000,0
+2,claude-haiku-4-5,Anthropic,TEXT,0.000800,0
+3,claude-opus-4-6,Anthropic,CODE,0.015000,0
+4,gpt-4o,OpenAI,TEXT,0.002500,0
+5,o3-mini,OpenAI,CODE,0.001100,0
+6,text-embedding-3-large,OpenAI,EMBEDDING,0.000130,0
+7,gemini-2.5-pro,Google,TEXT,0.001250,0
+8,gemini-2.5-flash,Google,CODE,0.000150,0
+9,llama-3.1-70b-legacy,Meta,TEXT,0.000900,1
+10,embed-multilingual-v3,Cohere,EMBEDDING,0.000100,0

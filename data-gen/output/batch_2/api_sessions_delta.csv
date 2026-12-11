@@ -1,0 +1,6 @@
+session_id,developer_id,session_started_at,client_sdk,status
+301,1,2026-12-01 09:15:00,python,COMPLETED
+302,5,2026-12-01 10:20:00,cli,COMPLETED
+303,12,2026-12-02 14:05:00,node,RATE_LIMITED
+300,2,2026-12-02 15:00:00,python,COMPLETED
+304,9999,2026-12-03 11:30:00,python,FAILED

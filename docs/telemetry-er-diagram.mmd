@@ -1,0 +1,39 @@
+erDiagram
+    DEVELOPERS ||--o{ API_SESSIONS : "initiates (1:N)"
+    API_SESSIONS ||--o{ INFERENCE_CALLS : "contains (1:N)"
+    AI_MODELS ||--o{ INFERENCE_CALLS : "serves (1:N)"
+
+    DEVELOPERS {
+        INT developer_id PK "Identity / Auto-increment"
+        VARCHAR handle UK "NOT NULL, Unique developer handle"
+        VARCHAR email UK "NOT NULL, Unique email"
+        VARCHAR plan_tier "NOT NULL, CHECK (FREE, PRO, ENTERPRISE)"
+        TIMESTAMP created_at "NOT NULL, Default CURRENT_TIMESTAMP"
+    }
+
+    AI_MODELS {
+        INT model_id PK "Identity / Auto-increment"
+        VARCHAR model_slug UK "NOT NULL, Unique (e.g., claude-sonnet)"
+        VARCHAR provider "NOT NULL (e.g., Anthropic, OpenAI, Meta)"
+        VARCHAR modality "NOT NULL, CHECK (TEXT, CODE, EMBEDDING)"
+        DECIMAL cost_per_1k_tokens "NOT NULL, CHECK (> 0)"
+        BOOLEAN is_deprecated "NOT NULL, Default FALSE (0/1 in Oracle)"
+    }
+
+    API_SESSIONS {
+        INT session_id PK "Identity / Auto-increment"
+        INT developer_id FK "NOT NULL -> DEVELOPERS(developer_id)"
+        TIMESTAMP session_started_at "NOT NULL"
+        VARCHAR client_sdk "NOT NULL, CHECK (python, node, cli)"
+        VARCHAR status "NOT NULL, CHECK (COMPLETED, RATE_LIMITED, FAILED)"
+    }
+
+    INFERENCE_CALLS {
+        INT call_id PK "Identity / Auto-increment"
+        INT session_id FK "NOT NULL -> API_SESSIONS(session_id)"
+        INT model_id FK "NOT NULL -> AI_MODELS(model_id)"
+        INT prompt_tokens "NOT NULL, CHECK (>= 0)"
+        INT completion_tokens "NOT NULL, CHECK (>= 0)"
+        INT latency_ms "NOT NULL, CHECK (> 0)"
+        DECIMAL billed_cost_usd "NOT NULL, CHECK (>= 0)"
+    }
