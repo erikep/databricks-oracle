@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Manually added files
+*.docx
+*.pdf
